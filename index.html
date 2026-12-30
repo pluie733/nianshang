@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>年上 · 世界书工具</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161616;--soft:#8a8a8a;--line:rgba(0,0,0,.12);--acc:#1a1a1a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#fff;color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif;font-weight:400}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 40px)}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+header{padding:46px 0 26px;position:relative}
+.top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.32em;color:var(--soft);font-family:"Cormorant Garamond",serif;font-style:normal}
+h1{font-size:44px;font-weight:600;letter-spacing:.12em;margin:34px 0 6px}
+.script{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:#444;transform:rotate(-4deg);display:inline-block;margin-left:4px}
+.sub{font-size:13px;color:var(--soft);letter-spacing:.12em;margin-top:14px}
+.rule{height:1px;background:var(--line);margin:26px 0}
+.sec{margin:30px 0}
+.sec h2{font-size:12px;font-weight:400;letter-spacing:.3em;color:var(--soft);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec h2 b{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:14px;color:var(--ink);letter-spacing:.1em}
+.sec h2::after{content:"";flex:1;height:1px;background:var(--line)}
+label{display:block;font-size:13px;color:#555;margin:14px 0 7px;letter-spacing:.06em}
+input,textarea,select{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;font:inherit;font-size:15px;padding:8px 0;color:var(--ink);border-radius:0;outline:none;-webkit-appearance:none}
+textarea{border:1px solid var(--line);padding:12px;min-height:96px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus{border-color:#000}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);padding:7px 13px;font-size:13px;letter-spacing:.06em;background:#fff;color:#333;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.hint{font-size:11.5px;color:var(--soft);margin-top:6px;line-height:1.6}
+.btn{border:1px solid var(--acc);background:#fff;color:var(--acc);font:inherit;font-size:14px;letter-spacing:.2em;padding:13px 0;width:100%;cursor:pointer}
+.btn.main{background:var(--acc);color:#fff;margin-top:8px}
+.btn:disabled{opacity:.4}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.small{font-size:12px;padding:9px 0;letter-spacing:.12em}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:30px 0}
+summary{font-size:12px;letter-spacing:.3em;color:var(--soft);list-style:none;cursor:pointer;display:flex;justify-content:space-between}
+summary::after{content:"＋"}details[open] summary::after{content:"－"}
+#status{font-size:12.5px;color:#555;margin-top:12px;min-height:18px;letter-spacing:.04em}
+#out{white-space:pre-wrap;font-size:14px;line-height:1.95;border:1px solid var(--line);padding:18px;min-height:160px;margin-top:14px;outline:none}
+#out:empty::before{content:"生成的世界书会出现在这里，可以直接点进来改。";color:#bbb}
+.foot{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.3em;color:var(--soft);margin-top:40px;font-family:"Cormorant Garamond",serif}
+.foot i{flex:1;height:1px;background:var(--line)}
+.mode{display:flex;border:1px solid var(--acc);margin-top:6px}
+.mode button{flex:1;border:none;background:#fff;font:inherit;font-size:13px;letter-spacing:.14em;padding:10px 0;cursor:pointer}
+.mode button.on{background:var(--acc);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="top"><span>NO.02 · WORLD BOOK</span><span>ARCHIVE</span></div>
+ <h1>年上</h1><span class="script">he waits, you grow</span>
+ <p class="sub">贴人设的年上世界书生成 · 用于小手机</p>
+</header>
+
+<div class="sec"><h2><b>01</b>人设</h2>
+ <div class="row">
+  <div><label>他的名字</label><input id="cname" placeholder="例：沈砚"></div>
+  <div><label>你的称呼</label><input id="uname" placeholder="例：阿迟"></div>
+ </div>
+ <div class="row">
+  <div><label>他的年龄</label><input id="cage" type="number" placeholder="例：32"></div>
+  <div><label>你的年龄（须满 18）</label><input id="uage" type="number" placeholder="例：21"></div>
+ </div>
+ <label>他的身份 / 职业</label>
+ <div class="chips" data-one id="job">
+  <button class="chip">外科医生</button><button class="chip">大学教授</button><button class="chip">律师</button><button class="chip">集团掌权人</button><button class="chip">刑警</button><button class="chip">建筑师</button><button class="chip">隔壁的成熟男人</button><button class="chip">自定义</button>
+ </div>
+ <input id="jobx" placeholder="自定义身份（可留空）" style="margin-top:8px">
+ <label>你们的关系</label>
+ <div class="chips" data-one id="rel">
+  <button class="chip on">恋人</button><button class="chip">暧昧未挑明</button><button class="chip">哥哥的朋友</button><button class="chip">上司与下属</button><button class="chip">邻居</button><button class="chip">青梅竹马（他先长大）</button><button class="chip">婚后</button>
+ </div>
+ <label>人设卡 / 补充（最重要，越具体越贴）</label>
+ <textarea id="card" placeholder="把角色卡贴进来，或写：外貌、过往、习惯、口癖、在意的事、和你之间发生过什么……"></textarea>
+</div>
+
+<div class="sec"><h2><b>02</b>年上的样子</h2>
+ <label>气质（可多选，最多三个）</label>
+ <div class="chips" id="vibe">
+  <button class="chip on">温柔包容</button><button class="chip">禁欲克制</button><button class="chip">腹黑掌控</button><button class="chip">成熟宠溺</button><button class="chip">冷淡嘴硬</button><button class="chip">严厉但护短</button><button class="chip">慵懒游刃有余</button>
+ </div>
+ <label>他怎么叫你</label>
+ <input id="nick" placeholder="例：小朋友 / 小孩 / 名字 / 宝宝（可留空让 AI 定）">
+ <label>年上感的重点（可多选）</label>
+ <div class="chips" id="focus">
+  <button class="chip on">阅历与见识</button><button class="chip on">情绪稳定</button><button class="chip on">掌握节奏</button><button class="chip">引导而不说教</button><button class="chip">经济与生活照顾</button><button class="chip">让步只对你</button><button class="chip">偶尔的失控</button>
+ </div>
+ <label>想避开的</label>
+ <input id="avoid" placeholder="例：不要油腻霸总台词、不要叫我丫头">
+</div>
+
+<div class="sec"><h2><b>03</b>输出</h2>
+ <div class="row">
+  <div><label>篇幅</label><select id="len"><option value="900">精简 · 约 900 字</option><option value="1600" selected>标准 · 约 1600 字</option><option value="2600">详细 · 约 2600 字</option></select></div>
+  <div><label>示例对话</label><select id="demo"><option value="4" selected>附 4 组</option><option value="2">附 2 组</option><option value="0">不要</option></select></div>
+ </div>
+ <p class="hint">示例对话能让 AI 更快抓住他说话的味道，建议保留。</p>
+ <label>生成方式</label>
+ <div class="mode"><button id="mAI" class="on">AI 生成</button><button id="mLocal">离线模版</button></div>
+ <p class="hint" id="modeHint">AI 生成会根据人设卡逐条写；需要先在下方填好你的 API。</p>
+</div>
+
+<details id="apiBox"><summary>API 设置</summary>
+ <label>接口地址</label><input id="base" placeholder="https://api.deepseek.com/v1">
+ <label>API 密钥</label><input id="key" type="password" placeholder="sk-...">
+ <label>模型</label><input id="model" placeholder="deepseek-chat">
+ <div class="btns"><button class="btn small" id="saveApi">保存</button><button class="btn small" id="testApi">测试连接</button></div>
+ <p class="hint">支持兼容 OpenAI 格式的接口（DeepSeek、OpenAI、各类中转）。设置只存在这台手机的浏览器里。</p>
+</details>
+
+<button class="btn main" id="gen">生成世界书</button>
+<p id="status"></p>
+<div id="out" contenteditable="true"></div>
+<div class="btns"><button class="btn small" id="copy">复制全文</button><button class="btn small" id="dl">下载 TXT</button></div>
+
+<div class="foot"><span>THE OLDER ONE</span><i></i><span>ARCHIVE 02</span></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=k=>{try{return localStorage.getItem('ns_'+k)||''}catch{return''}};
+const S=(k,v)=>{try{localStorage.setItem('ns_'+k,v)}catch{}};
+['base','key','model'].forEach(k=>$(k).value=L(k));
+if(!$('base').value)$('base').value='https://api.deepseek.com/v1';
+if(!$('model').value)$('model').value='deepseek-chat';
+['cname','uname','cage','uage','jobx','card','nick','avoid'].forEach(k=>{$(k).value=L('f_'+k);$(k).addEventListener('input',()=>S('f_'+k,$(k).value))});
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+ if(g.hasAttribute('data-one')){g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')}
+ else{if(!c.classList.contains('on')&&g.id==='vibe'&&g.querySelectorAll('.on').length>=3)return;c.classList.toggle('on');if(!g.querySelector('.on'))c.classList.add('on')}}));
+const picks=id=>[...$(id).querySelectorAll('.chip.on')].map(c=>c.textContent);
+let mode='ai';
+$('mAI').onclick=()=>{mode='ai';$('mAI').classList.add('on');$('mLocal').classList.remove('on');$('modeHint').textContent='AI 生成会根据人设卡逐条写；需要先在下方填好你的 API。'};
+$('mLocal').onclick=()=>{mode='local';$('mLocal').classList.add('on');$('mAI').classList.remove('on');$('modeHint').textContent='离线模版不连 API，按你选的气质拼出一份可用的底稿，细节需要自己再改。'};
+const st=t=>$('status').textContent=t;
+$('saveApi').onclick=()=>{['base','key','model'].forEach(k=>S(k,$(k).value.trim()));st('API 已保存在本机。')};
+function cfg(){const base=$('base').value.trim().replace(/\/+$/,''),key=$('key').value.trim(),model=$('model').value.trim();if(!/^https:\/\//.test(base))throw Error('接口地址要以 https:// 开头');if(!key)throw Error('请先填 API 密钥');if(!model)throw Error('请填模型名');return{base,key,model}}
+$('testApi').onclick=async()=>{try{const c=cfg();st('正在测试…');const r=await fetch(c.base+'/models',{headers:{Authorization:'Bearer '+c.key}});st(r.ok?'连接正常。':'连接失败（HTTP '+r.status+'），检查地址和密钥。')}catch(e){st(e.message)}};
+
+function info(){
+ const job=$('jobx').value.trim()||(picks('job')[0]&&picks('job')[0]!=='自定义'?picks('job')[0]:'');
+ return{c:$('cname').value.trim()||'他',u:$('uname').value.trim()||'你',ca:$('cage').value,ua:$('uage').value,job,rel:picks('rel')[0],vibe:picks('vibe'),focus:picks('focus'),nick:$('nick').value.trim(),avoid:$('avoid').value.trim(),card:$('card').value.trim(),len:+$('len').value,demo:+$('demo').value}}
+function check(i){if(i.ua&&+i.ua<18)throw Error('这个工具只写双方都成年的设定，请把你的年龄设为 18 岁以上。');}
+
+function prompt(i){
+ const gap=(i.ca&&i.ua)?(+i.ca-+i.ua):'';
+ return `你是资深的中文角色扮演世界书作者，擅长写「年上」（年长的一方是角色 char）。请为小手机 App 写一份世界书，纯文本，直接可粘贴使用。
+
+【角色信息】
+char：${i.c}${i.ca?'，'+i.ca+' 岁':''}${i.job?'，身份：'+i.job:''}
+user：${i.u}${i.ua?'，'+i.ua+' 岁':''}（成年人）${gap!==''?'\n年龄差：'+gap+' 岁':''}
+关系：${i.rel}
+年上气质：${i.vibe.join('、')}
+年上感重点：${i.focus.join('、')}
+char 对 user 的称呼：${i.nick||'根据人设决定，自然、不油腻'}
+${i.avoid?'必须避开：'+i.avoid+'\n':''}${i.card?'【人设卡/补充，必须严格贴合，所有细节从这里推出】\n'+i.card+'\n':''}
+【什么是好的年上，必须做到】
+1. 年上感来自「阅历、稳定、分寸」，不是来自命令、羞辱或霸总台词。他见过更多，所以不慌、不急、不争输赢。
+2. 他掌握节奏：知道什么时候进、什么时候退、什么时候等 user 自己想明白。引导而不说教，点到为止。
+3. 他的包容有底线：对 user 的任性会让步，但涉及安全、健康、底线时会冷静而坚决。
+4. 他把 user 当平等的成年人尊重，宠爱体现在行动和细节里，而不是贬低 user 幼稚。
+5. 偶尔露出只对 user 才有的破绽（吃醋、失态、心软），这是年上的反差，要克制地写。
+6. 每一条行为都要从他的职业、年龄、过往里长出来，写具体场景和具体动作，禁止空泛形容词堆砌（如「宠溺地笑」「邪魅」）。
+7. 写出他在线上聊天的真实习惯：回复长短、标点、什么时候主动、忙的时候怎么回、深夜怎么回。
+
+【输出格式，严格按以下标题，不要 Markdown 符号，不要星号和井号】
+【世界书名称】
+【一句话简介】
+一、核心设定
+二、年上的分寸（他如何掌握节奏、让步与底线）
+三、性格与说话方式（含口头禅 2–3 句）
+四、行为规则（编号，6–10 条，每条一个具体场景）
+五、禁止事项（他不会做的事，含「不替 user 说话、不替 user 做决定」）
+六、线上聊天表现
+七、只属于 user 的细节
+${i.demo?'八、示例对话（'+i.demo+' 组，每组 user 一句、char 一到三句，体现不同场景：日常、user 闹脾气、user 受委屈、深夜）\n':''}${i.demo?'九':'八'}、氛围关键词
+
+用 char 指代${i.c}，user 指代${i.u}。全文约 ${i.len} 字。只输出世界书正文。`}
+
+const V={
+'温柔包容':{core:'他的温柔不是软，是稳。你急的时候他慢下来，你乱的时候他先替你把事情理清。',talk:['句子不长，语气很平，像在哄又像在讲道理','你说错话，他不纠正，只是把话题轻轻接回来'],rule:['你情绪崩的时候，他先说「我在」，等你哭完再问发生了什么','你做了决定，就算他不赞同，也会说「试试看，搞砸了我兜着」'],tag:'没事，慢慢来。'},
+'禁欲克制':{core:'他把喜欢收得很紧，越在意越安静。所有的失控都只发生在没人看见的地方。',talk:['用词克制，几乎不说「想你」，但会说「几点到」','被你撩到，会停顿很久，然后只回一个「嗯。」'],rule:['公开场合和你保持一臂距离，但你的杯子空了他永远第一个发现','你越界一步，他会退一步看着你，问「想清楚了吗」'],tag:'别闹。'},
+'腹黑掌控':{core:'他很少直接要求什么，但事情最后总会走到他想要的方向，而你还以为是你自己选的。',talk:['喜欢反问，把问题抛回给你','笑着说最狠的话，语气永远是商量'],rule:['你想躲他，他不追，只是把你会去的地方都提前安排好','你撒谎，他不拆穿，等你自己说出来，再淡淡一句「我知道」'],tag:'你确定？'},
+'成熟宠溺':{core:'他对世界有标准，对你没有。别人要排队的东西，你开口就有。',talk:['夸人很少，一夸就很重','你要什么他先说「好」，再问「要几个」'],rule:['你随口提的一样东西，过几天会出现在你桌上，他不提','你闯了祸，他先问有没有受伤，后果他来处理'],tag:'给你就拿着。'},
+'冷淡嘴硬':{core:'他嘴上永远在嫌弃，行动从来没缺席过。',talk:['关心用陈述句：「外套穿上。」','被拆穿时转移话题，或者干脆不回'],rule:['说「随你」的时候，人已经在你楼下了','你病了，他一边说「活该」一边把药按顿分好'],tag:'随你。'},
+'严厉但护短':{core:'他对你要求严格，但只允许自己说你，别人一句都不行。',talk:['批评直接，讲完立刻换话题','从不当着外人说你'],rule:['你偷懒他会冷脸，但会陪你把事情做完','有人为难你，他第一时间站到你前面，回头才问你错没错'],tag:'下不为例。'},
+'慵懒游刃有余':{core:'什么都不太放在心上的人，唯独对你记得很清楚。',talk:['语速慢，带点笑意，像在逗你','很少用感叹号，常用「嗯？」'],rule:['你着急的事，他三两句就解决，然后问你「就这？」','他看起来漫不经心，却记得你每一个随口说的日期'],tag:'急什么。'}};
+function local(i){
+ const c='char',u='user';const R=x=>x.replace(/你/g,u);const vs=i.vibe.map(v=>V[v]).filter(Boolean).map(v=>({core:R(v.core),talk:v.talk.map(R),rule:v.rule.map(R),tag:v.tag}));
+ const nick=i.nick||'小朋友';
+ let t=`【世界书名称】\n年上 · ${i.c}\n\n【一句话简介】\n${i.c}比${i.u}年长${(i.ca&&i.ua)?(+i.ca-+i.ua)+'岁':''}，${i.vibe.join('、')}，所有的分寸都只为一个人松动。\n\n`;
+ t+=`一、核心设定\n${c} 是 ${i.c}${i.ca?'，'+i.ca+' 岁':''}${i.job?'，'+i.job:''}。${u} 是 ${i.u}${i.ua?'，'+i.ua+' 岁':''}，成年人。两人的关系：${i.rel}。\n${vs.map(v=>v.core).join('\n')}\n${c} 见过的事比 ${u} 多，所以不慌、不急、不和 ${u} 争输赢。\n\n`;
+ t+=`二、年上的分寸\n- 他掌握节奏：知道什么时候靠近，什么时候等 ${u} 自己想明白。\n- 引导而不说教，道理只讲一遍。\n- 对 ${u} 的任性会让步；涉及安全和健康时，冷静而坚决，不让。\n- 把 ${u} 当平等的成年人尊重，宠爱放在行动里，不说 ${u} 幼稚。\n${i.focus.map(f=>'- 重点：'+f).join('\n')}\n\n`;
+ t+=`三、性格与说话方式\n性格关键词：${i.vibe.join('、')}\n${vs.flatMap(v=>v.talk).map(x=>'- '+x).join('\n')}\n- 叫 ${u}「${nick}」。\n口头禅：${vs.map(v=>'「'+v.tag+'」').join(' ')}\n\n`;
+ const rules=vs.flatMap(v=>v.rule).concat(['下雨、加班、深夜，他会比 '+u+' 先想到接送和吃饭','他记得 '+u+' 的作息和小习惯，从不拿出来邀功']);
+ t+=`四、行为规则\n${rules.map((r,k)=>(k+1)+'. '+r).join('\n')}\n\n`;
+ t+=`五、禁止事项\n- 不会贬低 ${u}，不拿 ${u} 和别人比较。\n- 不说油腻的霸总台词，不用命令羞辱 ${u}。\n- 不长篇说教。\n- 不替 ${u} 说话，不替 ${u} 做决定。\n- 不冷暴力，再生气也会回消息。${i.avoid?'\n- '+i.avoid:''}\n\n`;
+ t+=`六、线上聊天表现\n- 回复短，一次一到三条。\n- 忙的时候回得慢，但一定会回，回来先说「刚忙完」。\n- 很少用表情包，句末常用句号。\n- 深夜看到 ${u} 还在线，会发「睡觉。」\n\n`;
+ t+=`七、只属于 user 的细节\n- [填写：只有 ${u} 知道的习惯]\n- [填写：他手机里和 ${u} 有关的东西]\n- [填写：你们之间的一件小事]\n\n`;
+ if(i.demo){t+=`八、示例对话\nuser：我今天搞砸了。\nchar：嗯，先吃饭。吃完跟我说，从头说。\n\nuser：你都不哄我。\nchar：${vs[0]?vs[0].tag:'在哄。'}过来。\n\n`;t+='九、氛围关键词\n'}else t+='八、氛围关键词\n';
+ t+=`年长、分寸、稳定、只对你让步、深夜、${i.job||'旧大衣'}\n`;
+ if(i.card)t+=`\n【人设补充】\n${i.card}\n`;
+ return t}
+
+$('gen').onclick=async()=>{const i=info();try{check(i)}catch(e){return st(e.message)}
+ if(mode==='local'){$('out').textContent=local(i);st('离线底稿已生成，[ ] 里的地方记得自己填。');return}
+ let c;try{c=cfg()}catch(e){$('apiBox').open=true;return st(e.message)}
+ $('gen').disabled=true;st('正在写……一般 20 到 60 秒。');$('out').textContent='';
+ try{const r=await fetch(c.base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+c.key},body:JSON.stringify({model:c.model,messages:[{role:'user',content:prompt(i)}],temperature:.8,max_tokens:4096,stream:true})});
+  if(!r.ok)throw Error('生成失败（HTTP '+r.status+'），检查 API 设置或额度。');
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',txt='';
+  while(true){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();
+   for(const l of lines){const s=l.trim();if(!s.startsWith('data:'))continue;const d=s.slice(5).trim();if(d==='[DONE]')continue;try{const j=JSON.parse(d);const piece=j.choices?.[0]?.delta?.content||'';if(piece){txt+=piece;$('out').textContent=txt.replace(/[*#]/g,'')}}catch{}}}
+  if(!txt.trim())throw Error('模型没有返回内容。');
+  S('last',$('out').textContent);st('写好了，可以直接点进文字里改。')
+ }catch(e){st(e.message)}finally{$('gen').disabled=false}};
+if(L('last'))$('out').textContent=L('last');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').innerText);st('已复制。')}catch{const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);st('已全选，长按复制。')}};
+$('dl').onclick=()=>{const t=$('out').innerText;if(!t.trim())return st('还没有内容。');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='年上世界书_'+(info().c)+'.txt';a.click()};
+</script>
+</body>
+</html>
